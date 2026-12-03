@@ -58,6 +58,12 @@ class _TelaPrincipalState extends State<TelaPrincipal> {
               title: Text(docs[index]['nome']),
               trailing: Text(docs[index]['email']),
               subtitle: Text(docs[index]['telefone']),
+              onLongPress: () {
+                db.excluir(docs[index]['id']);
+                setState(() {
+                  atualizarLista();
+                });
+              },
             ),
           );
         }),
