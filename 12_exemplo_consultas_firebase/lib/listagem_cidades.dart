@@ -1,10 +1,26 @@
-import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ListagemCidades extends StatelessWidget {
-  const new({super.key});
+  final List<Map<String, dynamic>> cidades;
+
+  const new({super.key, required this.cidades});
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Scaffold(
+      appBar: AppBar(title: const Text('Listagem de Cidades')),
+      body: ListView.builder(
+        itemCount: cidades.length,
+        itemBuilder: (context, index) {
+          var cidade = cidades[index];
+          return ListTile(
+            title: Text(cidade['nome'] ?? 'Sem nome'),
+            subtitle: Text(
+              'País: ${cidade['pais'] ?? 'Desconhecido'}, População: ${cidade['populacao'] ?? 'N/A'}',
+            ),
+          );
+        },
+      ),
+    );
   }
 }
