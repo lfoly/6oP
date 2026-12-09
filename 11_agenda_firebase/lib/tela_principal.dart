@@ -1,4 +1,3 @@
-import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'database.dart';
@@ -33,14 +32,13 @@ class _TelaPrincipalState extends State<TelaPrincipal> {
     super.initState();
   }
 
-  void _abrirFormulario() {
+  void _abrirFormulario([Map? contatoSelec]) {
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (context) => Formulario()),
+      MaterialPageRoute(
+        builder: (context) => Formulario(contatoSelecionado: contatoSelec)),
     ).then((_) {
-      setState(() {
         atualizarLista();
-      });
     });
   }
 
@@ -58,6 +56,15 @@ class _TelaPrincipalState extends State<TelaPrincipal> {
               title: Text(docs[index]['nome']),
               trailing: Text(docs[index]['email']),
               subtitle: Text(docs[index]['telefone']),
+              onTap: () {
+                 Map<String, String> contato() => {
+                  "id": docs[index]['id'],
+                  "nome": docs[index]['nome'],
+                  "email": docs[index]['email'],
+                  "telefone": docs[index]['telefone'],
+                };
+                _abrirFormulario(contato());
+              },
               onLongPress: () {
                 db.excluir(docs[index]['id']);
                 setState(() {
