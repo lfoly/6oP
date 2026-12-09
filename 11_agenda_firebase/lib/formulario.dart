@@ -1,9 +1,12 @@
 import 'package:material_ui/material_ui.dart';
+
 import 'contato.dart';
 import 'database.dart';
 
 class Formulario extends StatefulWidget {
-  const new({super.key});
+  const Formulario({super.key, this.contatoSelecionado});
+
+  final Map? contatoSelecionado;
 
   @override
   State<Formulario> createState() => _FormularioState();
@@ -14,6 +17,19 @@ class _FormularioState extends State<Formulario> {
   TextEditingController nomeCtrl = TextEditingController();
   TextEditingController emailCtrl = TextEditingController();
   TextEditingController telefoneCtrl = TextEditingController();
+
+  String? id;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.contatoSelecionado != null) {
+      id = widget.contatoSelecionado!['id'];
+      nomeCtrl.text = widget.contatoSelecionado!['nome'];
+      emailCtrl.text = widget.contatoSelecionado!['email'];
+      telefoneCtrl.text = widget.contatoSelecionado!['telefone'];
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -37,16 +53,22 @@ class _FormularioState extends State<Formulario> {
               decoration: const InputDecoration(labelText: "Telefone"),
             ),
             ElevatedButton(
-              onPressed: () {
-                Database db = Database();
-                db.incluir(
-                  Contato(
-                    nome: nomeCtrl.text,
-                    email: emailCtrl.text,
-                    telefone: telefoneCtrl.text,
-                  ),
+              onPressed: () async {
+                Contato c = Contato(
+                  nome: nomeCtrl.text,
+                  email: emailCtrl.text,
+                  telefone: telefoneCtrl.text,
                 );
-               Navigator.pop(context);
+
+                if (id == null) {
+                  await db.incluir(c);
+                } else {
+                  await db.editar(id!, c);
+                }
+
+                if (context.mounted) {
+                  Navigator.pop(context);
+                }
               },
               child: Text("Gravar"),
             ),
